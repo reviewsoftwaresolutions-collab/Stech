@@ -1,3 +1,4 @@
+import json
 import os
 import sqlite3
 import tempfile
@@ -218,9 +219,11 @@ class MadrasaAppTests(unittest.TestCase):
             madrasa.validate_runtime_environment(True, "postgresql://test", "")
         madrasa.validate_runtime_environment(True, "postgresql://test", "stable-test-secret")
 
-    def test_vercel_entrypoint_exports_flask_app(self):
-        from api.index import app as vercel_app
-        self.assertIs(vercel_app, madrasa.app)
+    def test_vercel_uses_root_flask_entrypoint_without_path_rewrite(self):
+        with open(os.path.join(madrasa.BASE_DIR, "vercel.json"), encoding="utf-8") as config_file:
+            config = json.load(config_file)
+        self.assertIn("app.py", config["functions"])
+        self.assertNotIn("rewrites", config)
 
     def test_student_input_errors_are_client_errors(self):
         self.assertEqual(self.login("admin", password="test-admin-password").status_code, 200)

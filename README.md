@@ -58,7 +58,7 @@ Use the **Install app** button in the sign-in screen or app header when the brow
 - Messages are broadcast-only for new posts and loaded in indexed pages of 50. The admin student list is also paginated in batches of 50.
 
 ## Going live
-- The project is configured for Vercel's Python runtime: `api/index.py` exports the Flask app from `app.py`, and `vercel.json` rewrites requests to that function so page and API routes reach Flask. `requirements.txt` lists runtime dependencies. Import the project into Vercel with the repository root as the project root.
+- The project uses Vercel's Python runtime with the Flask app exported from the root `app.py`; Vercel routes requests to the app, and `vercel.json` includes its frontend assets. `requirements.txt` lists runtime dependencies. Import the project into Vercel with the repository root as the project root.
 - Set these environment variables in the Vercel project before deploying:
   - `DATABASE_URL`: pooled Neon connection string for application traffic.
   - `ADMIN_PASSWORD`: a strong admin password.
