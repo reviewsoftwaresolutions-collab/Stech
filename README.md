@@ -3,16 +3,27 @@
 Responsive, installable attendance web app (phone, tablet, computer). HTML + CSS + JavaScript frontend, Python (Flask) backend, and PostgreSQL on Neon for hosted use. SQLite is retained as a local-development fallback.
 
 ## Run it
+On Windows PowerShell, create and use the project virtual environment so the app and tests use the same installed dependencies:
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
-pip install -r requirements.txt
-python app.py
+
+On macOS/Linux, use:
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
 ```
-Open http://localhost:5000 (other devices on the same Wi-Fi: http://YOUR-PC-IP:5000).
+
+Open http://127.0.0.1:5000 (or the port printed by the app if `PORT` is configured). Other devices on the same Wi-Fi can use http://YOUR-PC-IP:5000.
 
 Run the test suite with:
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v
 ```
-python -m unittest -v
-```
+On macOS/Linux, use `.venv/bin/python -m unittest -v`.
 
 ## Database
 Set `DATABASE_URL` to the pooled connection string for your Neon PostgreSQL database to use Neon. PostgreSQL connections are reused from a small per-process pool. The app creates its required tables and indexes on startup. If `DATABASE_URL` is unset, it uses the local `madrasa.db` SQLite file. Keep database connection strings in a private `.env`, `.env.local`, or `_.env` file; these files are ignored by Git.
