@@ -218,6 +218,10 @@ class MadrasaAppTests(unittest.TestCase):
             madrasa.validate_runtime_environment(True, "postgresql://test", "")
         madrasa.validate_runtime_environment(True, "postgresql://test", "stable-test-secret")
 
+    def test_vercel_entrypoint_exports_flask_app(self):
+        from api.index import app as vercel_app
+        self.assertIs(vercel_app, madrasa.app)
+
     def test_student_input_errors_are_client_errors(self):
         self.assertEqual(self.login("admin", password="test-admin-password").status_code, 200)
         invalid_student = self.call_api("/api/students", "POST", {
