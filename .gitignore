@@ -1,0 +1,10 @@
+.env
+.env.*
+_.env
+.neon
+.venv/
+__pycache__/
+*.py[cod]
+madrasa.db
+madrasa.db-shm
+madrasa.db-wal

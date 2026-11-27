@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{index.html,app.js,style.css,manifest.webmanifest,sw.js,madrasa-logo.png,app-icon-192.png,app-icon-512.png}",
+      "excludeFiles": "{.venv/**,__pycache__/**,test_app.py,.env,.env.*,_.env,.neon,madrasa.db*}"
+    }
+  }
+}
